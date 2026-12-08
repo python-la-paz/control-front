@@ -153,6 +153,14 @@ export default function LoginButton({ isSelfService = false }: { isSelfService?:
               </MenuItem>
             </Link>
           }
+          {
+            roles.includes(defaultRoles.checkpoint) &&
+            <Link href="/presentation/checkpoint" style={menuStyle}>
+              <MenuItem onClick={handleClose}>
+                Puntos de Control
+              </MenuItem>
+            </Link>
+          }
           <Divider />
           {/* <Link href="/redeem/combo" style={menuStyle}>
             <MenuItem onClick={handleClose}>

@@ -1,4 +1,4 @@
-import { ComboProps, GiftProps, LocationProps, ParticipantProps, ParticipantRedeemCombosProps, PresentationProps, SpecialPointProps } from "@/const";
+import { ComboProps, GiftProps, LocationProps, ParticipantProps, ParticipantRedeemCombosProps, PresentationCheckpointLinkProps, PresentationProps, SpecialPointProps } from "@/const";
 
 export async function postLogin(formData: FormData): Promise<Response> {
     return await fetch(process.env.NEXT_PUBLIC_API_URL + "/api/v1/auth/token", {
@@ -155,6 +155,37 @@ export async function getPresentationsTalks(access_token: string): Promise<{ dat
     }
     const data = await res.json();
     return { data, error: false };
+}
+
+export async function getPresentationCheckpointLinks(access_token: string, presentation_id: string): Promise<{ data: PresentationCheckpointLinkProps[] | null, message?: string, error: boolean }> {
+    const res = await fetch(`/api/v1/presentation-checkpoint-link/${encodeURIComponent(presentation_id)}/links`, {
+        method: 'GET',
+        headers: {
+            "Authorization": `Bearer ${access_token}`,
+        },
+    });
+    if (res.status !== 200) {
+        const error = await res.text();
+        return { data: null, message: `${res.status} - ${error}`, error: true };
+    }
+    const data: PresentationCheckpointLinkProps[] = await res.json();
+    return { data, error: false };
+}
+
+export async function setPresentationCheckpointLinkActive(access_token: string, id: string, active: boolean): Promise<{ data: PresentationCheckpointLinkProps | null, message?: string, error: boolean }> {
+    const action = active ? "activate" : "deactivate";
+    const res = await fetch(`/api/v1/presentation-checkpoint-link/${encodeURIComponent(id)}/${action}`, {
+        method: 'GET',
+        headers: {
+            "Authorization": `Bearer ${access_token}`,
+        },
+    });
+    if (res.status !== 200) {
+        const error = await res.text();
+        return { data: null, message: `${res.status} - ${error}`, error: true };
+    }
+    const data: PresentationCheckpointLinkProps = await res.json();
+    return { data, message: active ? "Checkpoint activado" : "Checkpoint desactivado", error: false };
 }
 
 export async function getSpecialPoints(access_token: string): Promise<{ data: SpecialPointProps[], message?: string, error: boolean }> {

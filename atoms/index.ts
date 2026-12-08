@@ -17,4 +17,5 @@ export const defaultRoles = {
   special_point: "special_point",
   revocation: "revocation",
   combo: "combo",
+  checkpoint: "checkpoint",
 }
