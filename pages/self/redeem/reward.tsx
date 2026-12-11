@@ -214,6 +214,7 @@ export default function SelfRewardRedeem() {
 							const downloadUrl = safeDownloadUrl(redemption.download_url);
 							return <Stack key={index} spacing={1} sx={{ py: 2, borderBottom: "1px solid", borderColor: "divider" }}>
 								<Typography component="h3" sx={{ fontSize: 18, fontWeight: 700 }}>{redemption.product_name}</Typography>
+								{redemption.image?.trim() && <Box component="img" src={redemption.image.trim()} alt={redemption.product_name} sx={{ width: "100%", maxHeight: 300, objectFit: "contain" }} />}
 								{redemption.message && <Typography>{redemption.message}</Typography>}
 								{redemption.discount_code && <TextField label="Código de descuento" value={redemption.discount_code} InputProps={{ readOnly: true }} fullWidth />}
 								{downloadUrl && <Button component="a" href={downloadUrl} target="_blank" rel="noopener noreferrer" variant="outlined" startIcon={<DownloadIcon />}>Descargar premio</Button>}

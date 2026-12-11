@@ -107,5 +107,6 @@ export type SelfServiceRedeem = {
     product_name: string;
     discount_code: string;
     download_url: string;
+    image?: string | null;
 }
 
