@@ -16,6 +16,19 @@ export type PresentationProps = {
     name: string;
     kind: string;
 };
+
+export type PresentationCheckpointLinkProps = {
+    _id: string;
+    presentation: string;
+    checkpoint: number;
+    points: number;
+    code: string;
+    min_duration: number;
+    active: boolean;
+    start_duration: string;
+    end_duration: string;
+};
+
 export type GiftProps = {
     _id: string;
     product: string;
@@ -94,4 +107,6 @@ export type SelfServiceRedeem = {
     product_name: string;
     discount_code: string;
     download_url: string;
+    image?: string | null;
 }
+
